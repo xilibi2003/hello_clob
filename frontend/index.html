@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>CLOB Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1>CLOB Demo</h1>
+    <span id="conn-status" class="status disconnected">未连接</span>
+  </header>
+
+  <main>
+
+    <!-- ── 左：订单簿 ── -->
+    <section class="card order-book">
+      <h2>订单簿</h2>
+      <table>
+        <!-- Asks：由高到低展示，最优卖价（最低）靠近分割线 -->
+        <tbody id="asks-body"></tbody>
+        <!-- 分割线 -->
+        <tbody>
+          <tr class="spread-row">
+            <td colspan="2" id="spread-info">价差：—</td>
+          </tr>
+        </tbody>
+        <!-- Bids：由高到低展示，最优买价（最高）靠近分割线 -->
+        <tbody id="bids-body"></tbody>
+      </table>
+    </section>
+
+    <!-- ── 右：操作面板 ── -->
+    <aside>
+
+      <!-- 下单表单 -->
+      <section class="card">
+        <h2>下单</h2>
+        <form id="order-form">
+
+          <div class="toggle-group" id="side-toggle">
+            <button type="button" class="active buy" data-value="buy">买入</button>
+            <button type="button" sell data-value="sell">卖出</button>
+          </div>
+
+          <div class="toggle-group" id="type-toggle">
+            <button type="button" class="active" data-value="limit">限价单</button>
+            <button type="button" data-value="market">市价单</button>
+          </div>
+
+          <label id="price-field">
+            价格（USDT）
+            <input id="price-input" type="number" min="0.01" step="0.01" placeholder="例如 2000.00 USDT/ETH" />
+          </label>
+          <label>
+            数量（ETH）
+            <input id="qty-input" type="number" min="0.001" step="0.001" placeholder="例如 1.250，表示买卖 1.250 ETH"
+              required />
+          </label>
+
+          <button type="submit" id="submit-btn" class="btn-buy">提交买单</button>
+        </form>
+        <p id="order-result" class="hint"></p>
+      </section>
+
+      <!-- 撤单 -->
+      <section class="card">
+        <h2>撤单</h2>
+        <div class="cancel-row">
+          <input id="cancel-id" type="number" min="1" placeholder="订单 ID" />
+          <button id="cancel-btn">撤销</button>
+        </div>
+        <p id="cancel-result" class="hint"></p>
+      </section>
+
+      <!-- 成交记录 -->
+      <section class="card trades-card">
+        <h2>最新成交</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>价格（USDT）</th>
+              <th>数量（ETH）</th>
+              <th>买方</th>
+              <th>卖方</th>
+              <th>时间</th>
+            </tr>
+          </thead>
+          <tbody id="trades-body"></tbody>
+        </table>
+      </section>
+
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
